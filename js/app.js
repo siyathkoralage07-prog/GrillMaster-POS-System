@@ -437,3 +437,279 @@ function saveProduct(event) {
         }
     } else {
         products.push({
+            id: "P" + String(Date.now()).slice(-4),
+            name: name,
+            category: category,
+            price: price,
+            rating: "4.8",
+            image: imageInput || defaultImg,
+            description: "Freshly prepared " + category.toLowerCase() + " item at GrillMaster."
+        });
+    }
+
+    resetProductForm();
+    renderAll();
+}
+
+function startEditProduct(id) {
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].id === id) {
+            document.getElementById("editProductId").value = products[i].id;
+            document.getElementById("prodName").value = products[i].name;
+            document.getElementById("prodCategory").value = products[i].category;
+            document.getElementById("prodPrice").value = products[i].price;
+            document.getElementById("prodImage").value = products[i].image;
+            btnSaveProduct.textContent = "Update";
+            btnCancelProductEdit.classList.remove("d-none");
+            break;
+        }
+    }
+}
+
+function deleteProduct(id) {
+    products = products.filter(function (p) {
+        return p.id !== id;
+    });
+    renderAll();
+}
+
+function resetProductForm() {
+    productForm.reset();
+    document.getElementById("editProductId").value = "";
+    btnSaveProduct.textContent = "Add";
+    btnCancelProductEdit.classList.add("d-none");
+}
+
+function renderCustomerDropdown() {
+    cartCustomerSelect.innerHTML = "";
+    for (let i = 0; i < customers.length; i++) {
+        const opt = document.createElement("option");
+        opt.value = customers[i].name;
+        opt.textContent = customers[i].name + " (" + customers[i].points + " pts)";
+        cartCustomerSelect.appendChild(opt);
+    }
+}
+
+function renderCustomersTable() {
+    customersTableBody.innerHTML = "";
+    const canManage = currentUser && (currentUser.role === "Admin" || currentUser.role === "Manager");
+
+    for (let i = 0; i < customers.length; i++) {
+        const c = customers[i];
+        const tr = document.createElement("tr");
+
+        let actionsHtml = '<span class="small text-muted">View only</span>';
+        if (canManage && c.id !== "C001") {
+            actionsHtml =
+                '<button type="button" class="btn btn-sm btn-flat-outline me-1 edit-cust-btn" data-id="' + c.id + '"><i class="bi bi-pencil"></i></button>' +
+                '<button type="button" class="btn btn-sm btn-danger del-cust-btn" data-id="' + c.id + '"><i class="bi bi-trash"></i></button>';
+        }
+
+        tr.innerHTML =
+            '<td class="mono-label">' + c.id + '</td>' +
+            '<td><strong>' + c.name + '</strong></td>' +
+            '<td class="mono-label">' + c.phone + '</td>' +
+            '<td class="mono-label">' + c.points + ' pts</td>' +
+            '<td class="text-end">' + actionsHtml + '</td>';
+
+        customersTableBody.appendChild(tr);
+    }
+
+    const editBtns = customersTableBody.querySelectorAll(".edit-cust-btn");
+    for (let j = 0; j < editBtns.length; j++) {
+        editBtns[j].addEventListener("click", function () {
+            startEditCustomer(this.getAttribute("data-id"));
+        });
+    }
+
+    const delBtns = customersTableBody.querySelectorAll(".del-cust-btn");
+    for (let k = 0; k < delBtns.length; k++) {
+        delBtns[k].addEventListener("click", function () {
+            deleteCustomer(this.getAttribute("data-id"));
+        });
+    }
+}
+
+function saveCustomer(event) {
+    event.preventDefault();
+    const editId = document.getElementById("editCustomerId").value;
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const points = parseInt(document.getElementById("custPoints").value, 10) || 0;
+
+    if (editId) {
+        for (let i = 0; i < customers.length; i++) {
+            if (customers[i].id === editId) {
+                customers[i].name = name;
+                customers[i].phone = phone;
+                customers[i].points = points;
+                break;
+            }
+        }
+    } else {
+        customers.push({
+            id: "C" + String(customers.length + 1).padStart(3, "0"),
+            name: name,
+            phone: phone,
+            points: points
+        });
+    }
+
+    resetCustomerForm();
+    renderAll();
+}
+
+function startEditCustomer(id) {
+    for (let i = 0; i < customers.length; i++) {
+        if (customers[i].id === id) {
+            document.getElementById("editCustomerId").value = customers[i].id;
+            document.getElementById("custName").value = customers[i].name;
+            document.getElementById("custPhone").value = customers[i].phone;
+            document.getElementById("custPoints").value = customers[i].points;
+            btnSaveCustomer.textContent = "Update";
+            btnCancelCustomerEdit.classList.remove("d-none");
+            break;
+        }
+    }
+}
+
+function deleteCustomer(id) {
+    customers = customers.filter(function (c) {
+        return c.id !== id;
+    });
+    renderAll();
+}
+
+function resetCustomerForm() {
+    customerForm.reset();
+    document.getElementById("editCustomerId").value = "";
+    btnSaveCustomer.textContent = "Save";
+    btnCancelCustomerEdit.classList.add("d-none");
+}
+
+function renderOrdersTable() {
+    ordersTableBody.innerHTML = "";
+    let totalRevenue = 0;
+    const isAdmin = currentUser && currentUser.role === "Admin";
+
+    for (let i = 0; i < orders.length; i++) {
+        const o = orders[i];
+        totalRevenue += o.total;
+
+        let deleteBtn = "";
+        if (isAdmin) {
+            deleteBtn = ' <button type="button" class="btn btn-sm btn-danger del-order-btn" data-id="' + o.id + '"><i class="bi bi-trash"></i></button>';
+        }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+            '<td class="mono-label fw-bold">' + o.id + '</td>' +
+            '<td class="small">' + o.date + '</td>' +
+            '<td>' + o.customer + '</td>' +
+            '<td class="small">' + o.cashier + '</td>' +
+            '<td class="mono-label fw-bold">Rs. ' + o.total + '</td>' +
+            '<td class="text-end">' +
+                '<button type="button" class="btn btn-sm btn-flat-outline view-receipt-btn" data-id="' + o.id + '"><i class="bi bi-receipt"></i></button>' +
+                deleteBtn +
+            '</td>';
+
+        ordersTableBody.appendChild(tr);
+    }
+
+    totalSalesAmount.textContent = "Rs. " + totalRevenue;
+
+    const receiptBtns = ordersTableBody.querySelectorAll(".view-receipt-btn");
+    for (let j = 0; j < receiptBtns.length; j++) {
+        receiptBtns[j].addEventListener("click", function () {
+            const id = this.getAttribute("data-id");
+            for (let m = 0; m < orders.length; m++) {
+                if (orders[m].id === id) {
+                    showReceipt(orders[m]);
+                    break;
+                }
+            }
+        });
+    }
+
+    const delOrderBtns = ordersTableBody.querySelectorAll(".del-order-btn");
+    for (let k = 0; k < delOrderBtns.length; k++) {
+        delOrderBtns[k].addEventListener("click", function () {
+            const id = this.getAttribute("data-id");
+            orders = orders.filter(function (ord) {
+                return ord.id !== id;
+            });
+            renderAll();
+        });
+    }
+}
+
+function renderStaffTable() {
+    staffTableBody.innerHTML = "";
+    const scopes = {
+        Admin: "Full POS, Menu CRUD, Customer CRUD, Order Voiding & Staff Overview",
+        Manager: "POS with Discounts, Menu CRUD, Customer CRUD & Order Receipts",
+        Cashier: "POS Checkout, Add Customers & View Order Receipts"
+    };
+
+    for (let i = 0; i < users.length; i++) {
+        const u = users[i];
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+            '<td><strong>' + u.name + '</strong></td>' +
+            '<td class="mono-label">' + u.username + '</td>' +
+            '<td><span class="badge flat-badge">' + u.role + '</span></td>' +
+            '<td class="small">' + scopes[u.role] + '</td>';
+        staffTableBody.appendChild(tr);
+    }
+}
+
+loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const u = document.getElementById("loginUsername").value.trim();
+    const p = document.getElementById("loginPassword").value.trim();
+    loginUser(u, p);
+});
+
+for (let i = 0; i < quickLoginBtns.length; i++) {
+    quickLoginBtns[i].addEventListener("click", function () {
+        const demoUser = this.getAttribute("data-user");
+        loginUser(demoUser, "123");
+    });
+}
+
+btnLogout.addEventListener("click", logoutUser);
+
+for (let j = 0; j < notchTabs.length; j++) {
+    notchTabs[j].addEventListener("click", function () {
+        switchView(this.getAttribute("data-target"));
+    });
+}
+
+for (let k = 0; k < railTabs.length; k++) {
+    railTabs[k].addEventListener("click", function () {
+        for (let m = 0; m < railTabs.length; m++) {
+            railTabs[m].classList.remove("active");
+        }
+        this.classList.add("active");
+        selectedCategory = this.getAttribute("data-category");
+        activeCategoryHeading.textContent = selectedCategory === "All" ? "All Menu Items" : selectedCategory;
+        renderMenuGrid();
+    });
+}
+
+menuSearchInput.addEventListener("input", renderMenuGrid);
+cartDiscountInput.addEventListener("input", renderCart);
+btnClearCart.addEventListener("click", function () {
+    cart = [];
+    cartDiscountInput.value = 0;
+    renderCart();
+});
+btnCheckout.addEventListener("click", checkoutOrder);
+
+productForm.addEventListener("submit", saveProduct);
+btnCancelProductEdit.addEventListener("click", resetProductForm);
+
+customerForm.addEventListener("submit", saveCustomer);
+btnCancelCustomerEdit.addEventListener("click", resetCustomerForm);
+
+loadInitialData();
