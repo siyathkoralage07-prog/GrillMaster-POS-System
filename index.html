@@ -3,11 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GrillMaster POS</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>GrillMaster POS System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
+
+    <section id="loginView" class="login-screen d-flex align-items-center justify-content-center p-3">
+        <div class="login-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="brand-badge-lg mx-auto mb-3">
+                    <i class="bi bi-fire"></i>
+                </div>
+                <h1 class="h3 fw-extrabold mb-1">GrillMaster POS</h1>
+                <p class="small text-muted-brown mb-0">Sign in to access your terminal</p>
+            </div>
+
+            <form id="loginForm" class="mb-4">
+                <div class="mb-3">
+                    <label for="loginUsername" class="form-label small fw-bold">Username</label>
+                    <input type="text" class="form-control flat-input" id="loginUsername" placeholder="admin, manager, or cashier" required>
+                </div>
+                <div class="mb-3">
+                    <label for="loginPassword" class="form-label small fw-bold">Password</label>
+                    <input type="password" class="form-control flat-input" id="loginPassword" placeholder="Enter 123" required>
+                </div>
+                <p class="small text-danger fw-bold mb-2" id="loginError"></p>
+                <button type="submit" class="btn btn-brown-primary w-100 py-2">
+                    Sign In <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </form>
+
+            <div class="border-top pt-3">
+                <p class="small mono-label text-center mb-2">QUICK DEMO LOGIN (PASSWORD: 123)</p>
+                <div class="d-flex gap-2 justify-content-center flex-wrap">
+                    <button type="button" class="btn btn-sm btn-flat-outline quick-login-btn" data-user="admin">Admin</button>
+                    <button type="button" class="btn btn-sm btn-flat-outline quick-login-btn" data-user="manager">Manager</button>
+                    <button type="button" class="btn btn-sm btn-flat-outline quick-login-btn" data-user="cashier">Cashier</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="posApp" class="app-wrapper d-none">
+        <header class="top-header py-3">
+            <div class="container-fluid px-3 px-lg-4 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="brand-icon-sm"><i class="bi bi-fire"></i></span>
+                    <div>
+                        <span class="fw-extrabold fs-5 text-white d-block lh-1">GrillMaster</span>
+                        <small class="text-cream-soft mono-label">BURGER POS</small>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 gap-md-3">
+                    <div class="user-pill d-flex align-items-center gap-2">
+                        <i class="bi bi-person-badge"></i>
+                        <span id="activeUserName" class="fw-bold small">Siyath</span>
+                        <span class="role-tag" id="activeUserRole">Admin</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-cream" id="btnLogout">
+                        <i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container-fluid px-3 px-lg-4 pt-3 main-content">
+
+            <section id="posView" class="view-section">
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h2 class="h4 fw-extrabold text-white mb-0">Welcome!</h2>
+                                <small class="text-cream-soft" id="activeCategoryHeading">All Menu Items</small>
+                            </div>
+                            <div class="search-box">
+                                <i class="bi bi-search"></i>
+                                <input type="text" id="menuSearchInput" placeholder="Search burgers, fries, shakes...">
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 align-items-start">
+                            <div class="vertical-rail" id="categoryRail" aria-label="Menu categories">
+                                <button type="button" class="rail-tab active" data-category="All">All</button>
+                                <button type="button" class="rail-tab" data-category="Burgers">Burgers</button>
+                                <button type="button" class="rail-tab" data-category="Fries">Fries</button>
+                                <button type="button" class="rail-tab" data-category="Drinks">Drinks</button>
+                            </div>
+
+                            <div class="row g-3 flex-grow-1" id="menuGrid"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="flat-panel p-3 p-md-4 cart-panel">
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                                <h3 class="h5 fw-extrabold mb-0"><i class="bi bi-bag-check me-2"></i>Current Order</h3>
+                                <button type="button" class="btn btn-sm btn-flat-outline" id="btnClearCart">Clear</button>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="cartCustomerSelect" class="form-label small fw-bold mb-1">Customer</label>
+                                <select id="cartCustomerSelect" class="form-select flat-input form-select-sm"></select>
+                            </div>
+
+                            <div id="cartItemsList" class="cart-list mb-3">
+                                <p class="small text-muted text-center py-4 mb-0">No items added yet. Tap + on any menu card.</p>
+                            </div>
+
+                            <div class="border-top pt-3">
+                                <div class="d-flex justify-content-between small mb-2">
+                                    <span>Subtotal</span>
+                                    <span class="fw-bold mono-label" id="cartSubtotal">Rs. 0</span>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center small mb-2" id="discountRow">
+                                    <label for="cartDiscountInput" class="mb-0">Discount (Rs.)</label>
+                                    <input type="number" id="cartDiscountInput" class="form-control form-control-sm flat-input text-end discount-box" value="0" min="0">
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center fw-extrabold fs-5 border-top pt-2 mb-3">
+                                    <span>Total</span>
+                                    <span class="text-brown-accent mono-label" id="cartTotal">Rs. 0</span>
+                                </div>
+
+                                <button type="button" class="btn btn-brown-primary w-100 py-2" id="btnCheckout">
+                                    Place Order &amp; Print Receipt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="productsView" class="view-section d-none">
+                <div class="flat-panel p-3 p-md-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h4 fw-extrabold mb-0">Menu &amp; Product Management</h2>
+                            <small class="text-muted-brown">Create, update, or remove burgers, fries, and drinks</small>
+                        </div>
+                        <span class="badge flat-badge" id="productPermBadge">Manager &amp; Admin CRUD</span>
+                    </div>
+
+                    <form id="productForm" class="row g-2 mb-4 p-3 cream-subbox">
+                        <input type="hidden" id="editProductId">
+                        <div class="col-md-3">
+                            <input type="text" id="prodName" class="form-control flat-input" placeholder="Item Name" required>
+                        </div>
+                        <div class="col-md-2">
+                            <select id="prodCategory" class="form-select flat-input" required>
+                                <option value="Burgers">Burgers</option>
+                                <option value="Fries">Fries</option>
+                                <option value="Drinks">Drinks</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" id="prodPrice" class="form-control flat-input" placeholder="Price (Rs.)" min="1" required>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="url" id="prodImage" class="form-control flat-input" placeholder="Image URL (optional)">
+                        </div>
+                        <div class="col-md-2 d-flex gap-1">
+                            <button type="submit" class="btn btn-brown-primary w-100" id="btnSaveProduct">Add</button>
+                            <button type="button" class="btn btn-flat-outline d-none" id="btnCancelProductEdit">X</button>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle flat-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="customersView" class="view-section d-none">
+                <div class="flat-panel p-3 p-md-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h4 fw-extrabold mb-0">Customer Directory</h2>
+                            <small class="text-muted-brown">Register new customers and manage loyalty records</small>
+                        </div>
+                        <span class="badge flat-badge" id="customerPermBadge">Customer CRUD</span>
+                    </div>
+
+                    <form id="customerForm" class="row g-2 mb-4 p-3 cream-subbox">
+                        <input type="hidden" id="editCustomerId">
+                        <div class="col-md-4">
+                            <input type="text" id="custName" class="form-control flat-input" placeholder="Customer Full Name" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" id="custPhone" class="form-control flat-input" placeholder="Phone (e.g. 077-1234567)" required>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" id="custPoints" class="form-control flat-input" placeholder="Points" value="0" min="0">
+                        </div>
+                        <div class="col-md-2 d-flex gap-1">
+                            <button type="submit" class="btn btn-brown-primary w-100" id="btnSaveCustomer">Save</button>
+                            <button type="button" class="btn btn-flat-outline d-none" id="btnCancelCustomerEdit">X</button>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle flat-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Loyalty Points</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ordersView" class="view-section d-none">
+                <div class="flat-panel p-3 p-md-4 mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h4 fw-extrabold mb-0">Orders History</h2>
+                            <small class="text-muted-brown">Inspect receipts or void orders (Admin only)</small>
+                        </div>
+                        <div class="revenue-pill mono-label">
+                            Total Sales: <strong id="totalSalesAmount">Rs. 0</strong>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle flat-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Cashier</th>
+                                    <th>Total</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="adminStaffPanel" class="flat-panel p-3 p-md-4 d-none">
+                    <h3 class="h5 fw-extrabold mb-1">Admin Role &amp; Staff Hierarchy</h3>
+                    <p class="small text-muted-brown mb-3">Active system accounts and permission levels</p>
+                    <div class="table-responsive">
+                        <table class="table align-middle flat-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Staff Name</th>
+                                    <th>Username</th>
+                                    <th>Role</th>
+                                    <th>Access Scope</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <nav class="notch-nav" aria-label="POS workspace navigation">
+            <button type="button" class="notch-tab active" data-target="posView" id="navPos">
+                <span class="notch-circle"><i class="bi bi-shop"></i></span>
+                <span class="notch-label">POS</span>
+            </button>
+            <button type="button" class="notch-tab" data-target="productsView" id="navProducts">
+                <span class="notch-circle"><i class="bi bi-box-seam"></i></span>
+                <span class="notch-label">Products</span>
+            </button>
+            <button type="button" class="notch-tab" data-target="customersView" id="navCustomers">
+                <span class="notch-circle"><i class="bi bi-people"></i></span>
+                <span class="notch-label">Customers</span>
+            </button>
+            <button type="button" class="notch-tab" data-target="ordersView" id="navOrders">
+                <span class="notch-circle"><i class="bi bi-receipt-cutoff"></i></span>
+                <span class="notch-label">Orders</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content flat-modal">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-extrabold" id="receiptModalLabel">GrillMaster Receipt</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body mono-label small" id="receiptBody"></div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-sm btn-brown-primary w-100" data-bs-dismiss="modal">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
