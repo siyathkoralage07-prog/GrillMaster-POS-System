@@ -1,3 +1,4 @@
+/* base page styling and fast-food fonts */
 body {
     font-family: "Poppins", sans-serif;
     background: radial-gradient(circle at 18% 12%, #a6573e 0%, #6d3322 48%, #471d12 100%);
@@ -8,13 +9,21 @@ body {
     min-height: 100vh;
 }
 
-.fw-extrabold {
-    font-weight: 700;
+.diner-logo {
+    font-family: "Lobster", cursive;
+    font-size: 2.3rem;
+    color: #6d3322;
 }
 
-.mono-label {
-    font-family: "Poppins", sans-serif;
-    letter-spacing: 0.02em;
+.diner-logo-sm {
+    font-family: "Lobster", cursive;
+    font-size: 1.45rem;
+}
+
+.fun-heading {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.01em;
 }
 
 .text-muted-brown {
@@ -29,6 +38,7 @@ body {
     color: #9e472c;
 }
 
+/* login screen */
 .login-screen {
     min-height: 100vh;
 }
@@ -43,39 +53,37 @@ body {
 }
 
 .brand-badge-lg {
-    width: 62px;
-    height: 62px;
-    border-radius: 20px;
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
     background: linear-gradient(135deg, #a8553b, #6f3321);
     color: #ffffff;
-    border: none;
     display: grid;
     place-items: center;
-    font-size: 1.7rem;
+    font-size: 1.8rem;
     box-shadow: 0 10px 22px rgba(111, 51, 33, 0.35);
 }
 
+/* header bar */
 .top-header {
     background: transparent;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .brand-icon-sm {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 14px;
     background-color: rgba(255, 255, 255, 0.16);
     color: #ffffff;
-    border: none;
     display: grid;
     place-items: center;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
 }
 
 .user-pill {
     background-color: rgba(255, 255, 255, 0.14);
     color: #ffffff;
-    border: none;
     border-radius: 999px;
     padding: 6px 14px;
 }
@@ -94,12 +102,12 @@ body {
     padding-bottom: 120px;
 }
 
+/* search bar and vertical category rail */
 .search-box {
     display: flex;
     align-items: center;
     gap: 10px;
     background-color: #ffffff;
-    border: none;
     border-radius: 16px;
     padding: 10px 16px;
     box-shadow: 0 10px 24px rgba(38, 13, 7, 0.22);
@@ -130,8 +138,9 @@ body {
     background: transparent;
     border: none;
     color: rgba(255, 245, 240, 0.72);
+    font-family: "Fredoka", sans-serif;
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     padding: 12px 7px;
@@ -142,10 +151,11 @@ body {
 
 .rail-tab:hover,
 .rail-tab.active {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.22);
     color: #ffffff;
 }
 
+/* floating circular food cards */
 #menuGrid {
     padding-top: 28px;
     row-gap: 44px !important;
@@ -166,11 +176,13 @@ body {
     box-shadow: 0 22px 40px rgba(36, 12, 6, 0.36);
 }
 
+.food-card.out-of-stock {
+    opacity: 0.65;
+}
+
 .food-img-wrap {
     position: relative;
     height: 122px;
-    background: transparent;
-    border: none;
     display: flex;
     justify-content: center;
 }
@@ -196,7 +208,6 @@ body {
     right: 14px;
     background-color: #fdf6f2;
     color: #5c2d1f;
-    border: none;
     border-radius: 999px;
     padding: 3px 10px;
     font-size: 0.74rem;
@@ -208,13 +219,36 @@ body {
     color: #f59e0b;
 }
 
+.stock-pill {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    background-color: #ecfdf5;
+    color: #166534;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.stock-pill.low {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.stock-pill.empty {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
 .btn-add-item {
     background: linear-gradient(135deg, #a8553b, #743522);
     color: #ffffff;
     border: none;
     border-radius: 999px;
+    font-family: "Fredoka", sans-serif;
     font-weight: 600;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     padding: 6px 16px;
     box-shadow: 0 6px 14px rgba(116, 53, 34, 0.3);
     transition: transform 0.2s ease, filter 0.2s ease;
@@ -226,6 +260,7 @@ body {
     color: #ffffff;
 }
 
+/* white cards and order cart */
 .flat-panel,
 .flat-modal {
     background-color: #ffffff;
@@ -236,12 +271,46 @@ body {
 
 .cream-subbox {
     background-color: #faf3ee;
-    border: none;
     border-radius: 20px;
 }
 
+.mode-pill-btn {
+    background-color: #ffffff;
+    color: #6d3322;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.mode-pill-btn.active {
+    background-color: #6d3322;
+    color: #ffffff;
+}
+
+.loyalty-strip {
+    background-color: #ecfdf5;
+    color: #166534;
+    border-radius: 10px;
+}
+
+.disc-mode-btn {
+    background-color: #faf3ee;
+    color: #6d3322;
+    border: 1px solid #e5d3c8;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 8px;
+}
+
+.disc-mode-btn.active {
+    background-color: #a8553b;
+    color: #ffffff;
+    border-color: #a8553b;
+}
+
 .cart-list {
-    max-height: 290px;
+    max-height: 270px;
     overflow-y: auto;
 }
 
@@ -259,7 +328,6 @@ body {
     color: #ffffff;
     font-weight: 700;
     line-height: 1;
-    transition: background-color 0.2s ease;
 }
 
 .qty-btn:hover {
@@ -268,15 +336,15 @@ body {
 }
 
 .discount-box {
-    max-width: 110px;
+    max-width: 100px;
 }
 
 .flat-input {
-    background-color: #faf3ee;
-    border: 1.5px solid transparent;
+    background-color: #ffffff;
+    border: 1.5px solid #eedfd6;
     border-radius: 14px;
     color: #2f1810;
-    padding: 9px 14px;
+    padding: 8px 13px;
 }
 
 .flat-input:focus {
@@ -290,6 +358,7 @@ body {
     color: #ffffff;
     border: none;
     border-radius: 999px;
+    font-family: "Fredoka", sans-serif;
     font-weight: 600;
     box-shadow: 0 10px 22px rgba(111, 51, 33, 0.34);
     transition: transform 0.2s ease, filter 0.2s ease;
@@ -331,7 +400,6 @@ body {
 .flat-badge {
     background-color: #faf3ee;
     color: #8c3f27;
-    border: none;
     border-radius: 999px;
     padding: 5px 12px;
     font-weight: 600;
@@ -340,7 +408,6 @@ body {
 .revenue-pill {
     background-color: #faf3ee;
     color: #6d3322;
-    border: none;
     border-radius: 999px;
     padding: 8px 18px;
     font-size: 0.9rem;
@@ -366,6 +433,7 @@ body {
     border-bottom: 1px solid #f7efea;
 }
 
+/* curved bottom notch navigation */
 .notch-nav {
     position: fixed;
     bottom: 0;
@@ -373,7 +441,6 @@ body {
     right: 0;
     height: 70px;
     background-color: #ffffff;
-    border-top: none;
     border-top-left-radius: 26px;
     border-top-right-radius: 26px;
     box-shadow: 0 -10px 30px rgba(36, 12, 6, 0.25);
@@ -393,7 +460,8 @@ body {
     align-items: center;
     justify-content: center;
     gap: 2px;
-    font-size: 0.74rem;
+    font-family: "Fredoka", sans-serif;
+    font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
     position: relative;
@@ -423,6 +491,33 @@ body {
     border: 5px solid #ffffff;
     box-shadow: 0 8px 20px rgba(111, 51, 33, 0.4);
     font-size: 1.25rem;
+}
+
+.receipt-sheet {
+    font-family: "Courier New", monospace;
+    background-color: #fffdfb;
+    border: 1px dashed #8c6659;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+/* thermal print formatting */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #printableReceiptArea,
+    #printableReceiptArea * {
+        visibility: visible;
+    }
+
+    #printableReceiptArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
 }
 
 @media (max-width: 576px) {

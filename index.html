@@ -10,20 +10,21 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+    <!-- login view -->
     <section id="loginView" class="login-screen d-flex align-items-center justify-content-center p-3">
         <div class="login-card p-4 p-md-5">
             <div class="text-center mb-4">
                 <div class="brand-badge-lg mx-auto mb-3">
                     <i class="bi bi-fire"></i>
                 </div>
-                <h1 class="h3 fw-extrabold mb-1">GrillMaster POS</h1>
-                <p class="small text-muted-brown mb-0">Sign in to access your terminal</p>
+                <h1 class="diner-logo mb-1">GrillMaster</h1>
+                <p class="small text-muted-brown mb-0">Order, grill &amp; cash out fast!</p>
             </div>
 
             <form id="loginForm" class="mb-4">
@@ -42,7 +43,7 @@
             </form>
 
             <div class="border-top pt-3">
-                <p class="small mono-label text-center mb-2">QUICK DEMO LOGIN (PASSWORD: 123)</p>
+                <p class="small text-muted-brown text-center fw-bold mb-2">QUICK DEMO LOGIN (PASSWORD: 123)</p>
                 <div class="d-flex gap-2 justify-content-center flex-wrap">
                     <button type="button" class="btn btn-sm btn-flat-outline quick-login-btn" data-user="admin">Admin</button>
                     <button type="button" class="btn btn-sm btn-flat-outline quick-login-btn" data-user="manager">Manager</button>
@@ -52,14 +53,15 @@
         </div>
     </section>
 
+    <!-- main pos workspace -->
     <div id="posApp" class="app-wrapper d-none">
         <header class="top-header py-3">
             <div class="container-fluid px-3 px-lg-4 d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center gap-2">
                     <span class="brand-icon-sm"><i class="bi bi-fire"></i></span>
                     <div>
-                        <span class="fw-extrabold fs-5 text-white d-block lh-1">GrillMaster</span>
-                        <small class="text-cream-soft mono-label">BURGER POS</small>
+                        <span class="diner-logo-sm text-white d-block lh-1">GrillMaster</span>
+                        <small class="text-cream-soft">BURGER &amp; SHAKE POS</small>
                     </div>
                 </div>
 
@@ -78,12 +80,13 @@
 
         <main class="container-fluid px-3 px-lg-4 pt-3 main-content">
 
+            <!-- pos counter view -->
             <section id="posView" class="view-section">
                 <div class="row g-4">
                     <div class="col-lg-8">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <div>
-                                <h2 class="h4 fw-extrabold text-white mb-0">Welcome!</h2>
+                                <h2 class="fun-heading text-white mb-0">Welcome!</h2>
                                 <small class="text-cream-soft" id="activeCategoryHeading">All Menu Items</small>
                             </div>
                             <div class="search-box">
@@ -104,16 +107,39 @@
                         </div>
                     </div>
 
+                    <!-- order cart panel -->
                     <div class="col-lg-4">
                         <div class="flat-panel p-3 p-md-4 cart-panel">
                             <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
-                                <h3 class="h5 fw-extrabold mb-0"><i class="bi bi-bag-check me-2"></i>Current Order</h3>
+                                <h3 class="fun-heading h5 mb-0"><i class="bi bi-bag-check me-2"></i>Current Order</h3>
                                 <button type="button" class="btn btn-sm btn-flat-outline" id="btnClearCart">Clear</button>
                             </div>
 
-                            <div class="mb-3">
-                                <label for="cartCustomerSelect" class="form-label small fw-bold mb-1">Customer</label>
-                                <select id="cartCustomerSelect" class="form-select flat-input form-select-sm"></select>
+                            <!-- walk-in vs loyalty customer mode -->
+                            <div class="cream-subbox p-2 mb-3">
+                                <div class="d-flex gap-1 mb-2">
+                                    <button type="button" class="btn btn-sm flex-grow-1 mode-pill-btn active" id="btnModeWalkin">
+                                        <i class="bi bi-person-walking"></i> Walk-in
+                                    </button>
+                                    <button type="button" class="btn btn-sm flex-grow-1 mode-pill-btn" id="btnModeLoyalty">
+                                        <i class="bi bi-star-fill"></i> Loyalty Club
+                                    </button>
+                                </div>
+
+                                <div id="walkinBox">
+                                    <input type="text" id="walkinGuestLabel" class="form-control form-control-sm flat-input" placeholder="Optional table or guest tag (e.g. Table 2)">
+                                </div>
+
+                                <div id="loyaltyBox" class="d-none">
+                                    <select id="cartCustomerSelect" class="form-select flat-input form-select-sm mb-2"></select>
+                                    <div class="loyalty-strip d-flex justify-content-between align-items-center px-2 py-1">
+                                        <span class="small fw-bold" id="selectedMemberPts">0 pts available</span>
+                                        <div class="form-check form-switch mb-0">
+                                            <input class="form-check-input" type="checkbox" id="chkRedeemPoints">
+                                            <label class="form-check-label small fw-bold" for="chkRedeemPoints">Redeem</label>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <div id="cartItemsList" class="cart-list mb-3">
@@ -123,21 +149,31 @@
                             <div class="border-top pt-3">
                                 <div class="d-flex justify-content-between small mb-2">
                                     <span>Subtotal</span>
-                                    <span class="fw-bold mono-label" id="cartSubtotal">Rs. 0</span>
+                                    <span class="fw-bold" id="cartSubtotal">Rs. 0</span>
                                 </div>
 
+                                <!-- percentage or fixed discount toggle -->
                                 <div class="d-flex justify-content-between align-items-center small mb-2" id="discountRow">
-                                    <label for="cartDiscountInput" class="mb-0">Discount (Rs.)</label>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <span>Discount</span>
+                                        <button type="button" class="btn btn-xs disc-mode-btn active" id="btnDiscPercent">%</button>
+                                        <button type="button" class="btn btn-xs disc-mode-btn" id="btnDiscFixed">Rs.</button>
+                                    </div>
                                     <input type="number" id="cartDiscountInput" class="form-control form-control-sm flat-input text-end discount-box" value="0" min="0">
                                 </div>
 
-                                <div class="d-flex justify-content-between align-items-center fw-extrabold fs-5 border-top pt-2 mb-3">
+                                <div class="d-flex justify-content-between small text-success fw-bold mb-2 d-none" id="redeemRow">
+                                    <span>Points Redeemed (<span id="redeemPtsUsed">0</span> pts)</span>
+                                    <span id="redeemRsOff">- Rs. 0</span>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center fun-heading fs-5 border-top pt-2 mb-3">
                                     <span>Total</span>
-                                    <span class="text-brown-accent mono-label" id="cartTotal">Rs. 0</span>
+                                    <span class="text-brown-accent" id="cartTotal">Rs. 0</span>
                                 </div>
 
                                 <button type="button" class="btn btn-brown-primary w-100 py-2" id="btnCheckout">
-                                    Place Order &amp; Print Receipt
+                                    <i class="bi bi-printer-fill me-1"></i> Place Order &amp; Print Bill
                                 </button>
                             </div>
                         </div>
@@ -145,14 +181,15 @@
                 </div>
             </section>
 
+            <!-- products and inventory view -->
             <section id="productsView" class="view-section d-none">
                 <div class="flat-panel p-3 p-md-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
-                            <h2 class="h4 fw-extrabold mb-0">Menu &amp; Product Management</h2>
-                            <small class="text-muted-brown">Create, update, or remove burgers, fries, and drinks</small>
+                            <h2 class="fun-heading h4 mb-0">Menu &amp; Inventory Stock</h2>
+                            <small class="text-muted-brown">Manage menu items, prices, and live kitchen stock</small>
                         </div>
-                        <span class="badge flat-badge" id="productPermBadge">Manager &amp; Admin CRUD</span>
+                        <span class="badge flat-badge" id="lowStockBadge">0 Low Stock</span>
                     </div>
 
                     <form id="productForm" class="row g-2 mb-4 p-3 cream-subbox">
@@ -170,8 +207,11 @@
                         <div class="col-md-2">
                             <input type="number" id="prodPrice" class="form-control flat-input" placeholder="Price (Rs.)" min="1" required>
                         </div>
-                        <div class="col-md-3">
-                            <input type="url" id="prodImage" class="form-control flat-input" placeholder="Image URL (optional)">
+                        <div class="col-md-1">
+                            <input type="number" id="prodStock" class="form-control flat-input" placeholder="Stock" min="0" required>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="url" id="prodImage" class="form-control flat-input" placeholder="Image URL">
                         </div>
                         <div class="col-md-2 d-flex gap-1">
                             <button type="submit" class="btn btn-brown-primary w-100" id="btnSaveProduct">Add</button>
@@ -186,6 +226,8 @@
                                     <th>Item</th>
                                     <th>Category</th>
                                     <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Restock</th>
                                     <th class="text-end">Actions</th>
                                 </tr>
                             </thead>
@@ -195,14 +237,15 @@
                 </div>
             </section>
 
+            <!-- loyalty customers view -->
             <section id="customersView" class="view-section d-none">
                 <div class="flat-panel p-3 p-md-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
-                            <h2 class="h4 fw-extrabold mb-0">Customer Directory</h2>
-                            <small class="text-muted-brown">Register new customers and manage loyalty records</small>
+                            <h2 class="fun-heading h4 mb-0">Loyalty Club Directory</h2>
+                            <small class="text-muted-brown">1 pt earned per Rs. 100 spent • 1 pt = Rs. 5 reward value</small>
                         </div>
-                        <span class="badge flat-badge" id="customerPermBadge">Customer CRUD</span>
+                        <span class="badge flat-badge" id="customerCountBadge">0 Members</span>
                     </div>
 
                     <form id="customerForm" class="row g-2 mb-4 p-3 cream-subbox">
@@ -230,6 +273,7 @@
                                     <th>Name</th>
                                     <th>Phone</th>
                                     <th>Loyalty Points</th>
+                                    <th>Reward Value</th>
                                     <th class="text-end">Actions</th>
                                 </tr>
                             </thead>
@@ -239,14 +283,15 @@
                 </div>
             </section>
 
+            <!-- orders history view -->
             <section id="ordersView" class="view-section d-none">
-                <div class="flat-panel p-3 p-md-4 mb-4">
+                <div class="flat-panel p-3 p-md-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
-                            <h2 class="h4 fw-extrabold mb-0">Orders History</h2>
-                            <small class="text-muted-brown">Inspect receipts or void orders (Admin only)</small>
+                            <h2 class="fun-heading h4 mb-0">Orders History</h2>
+                            <small class="text-muted-brown">Print customer receipts or void orders (Admin only)</small>
                         </div>
-                        <div class="revenue-pill mono-label">
+                        <div class="revenue-pill">
                             Total Sales: <strong id="totalSalesAmount">Rs. 0</strong>
                         </div>
                     </div>
@@ -267,18 +312,63 @@
                         </table>
                     </div>
                 </div>
+            </section>
 
-                <div id="adminStaffPanel" class="flat-panel p-3 p-md-4 d-none">
-                    <h3 class="h5 fw-extrabold mb-1">Admin Role &amp; Staff Hierarchy</h3>
-                    <p class="small text-muted-brown mb-3">Active system accounts and permission levels</p>
+            <!-- admin only employees management view -->
+            <section id="employeesView" class="view-section d-none">
+                <div class="flat-panel p-3 p-md-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="fun-heading h4 mb-0">Employee Management</h2>
+                            <small class="text-muted-brown">Add, update, or remove staff accounts, shifts, and contact details</small>
+                        </div>
+                        <span class="badge flat-badge">Admin Only</span>
+                    </div>
+
+                    <form id="employeeForm" class="row g-2 mb-4 p-3 cream-subbox">
+                        <input type="hidden" id="editEmpId">
+                        <div class="col-md-2">
+                            <input type="text" id="empName" class="form-control flat-input" placeholder="Full Name" required>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" id="empUsername" class="form-control flat-input" placeholder="Username" required>
+                        </div>
+                        <div class="col-md-1">
+                            <input type="text" id="empPassword" class="form-control flat-input" placeholder="Pass" required>
+                        </div>
+                        <div class="col-md-2">
+                            <select id="empRole" class="form-select flat-input" required>
+                                <option value="Cashier">Cashier</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" id="empPhone" class="form-control flat-input" placeholder="Phone Number" required>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" id="empShift" class="form-control flat-input" placeholder="Shift (e.g. Morning)" required>
+                        </div>
+                        <div class="col-md-1">
+                            <input type="number" id="empRate" class="form-control flat-input" placeholder="Rs/hr" min="100" required>
+                        </div>
+                        <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                            <button type="button" class="btn btn-sm btn-flat-outline d-none" id="btnCancelEmpEdit">Cancel</button>
+                            <button type="submit" class="btn btn-sm btn-brown-primary px-4" id="btnSaveEmp">Add Employee</button>
+                        </div>
+                    </form>
+
                     <div class="table-responsive">
                         <table class="table align-middle flat-table mb-0">
                             <thead>
                                 <tr>
+                                    <th>Emp ID</th>
                                     <th>Staff Name</th>
                                     <th>Username</th>
                                     <th>Role</th>
-                                    <th>Access Scope</th>
+                                    <th>Phone</th>
+                                    <th>Shift &amp; Rate</th>
+                                    <th class="text-end">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="staffTableBody"></tbody>
@@ -289,6 +379,7 @@
 
         </main>
 
+        <!-- curved notch bottom navigation bar -->
         <nav class="notch-nav" aria-label="POS workspace navigation">
             <button type="button" class="notch-tab active" data-target="posView" id="navPos">
                 <span class="notch-circle"><i class="bi bi-shop"></i></span>
@@ -306,19 +397,29 @@
                 <span class="notch-circle"><i class="bi bi-receipt-cutoff"></i></span>
                 <span class="notch-label">Orders</span>
             </button>
+            <button type="button" class="notch-tab" data-target="employeesView" id="navEmployees">
+                <span class="notch-circle"><i class="bi bi-person-badge"></i></span>
+                <span class="notch-label">Employees</span>
+            </button>
         </nav>
     </div>
 
+    <!-- printable receipt modal -->
     <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-sm">
             <div class="modal-content flat-modal">
                 <div class="modal-header border-bottom">
-                    <h5 class="modal-title fw-extrabold" id="receiptModalLabel">GrillMaster Receipt</h5>
+                    <h5 class="modal-title fun-heading" id="receiptModalLabel">GrillMaster Receipt</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body mono-label small" id="receiptBody"></div>
-                <div class="modal-footer border-top">
-                    <button type="button" class="btn btn-sm btn-brown-primary w-100" data-bs-dismiss="modal">Done</button>
+                <div class="modal-body small" id="printableReceiptArea">
+                    <div id="receiptBody" class="receipt-sheet"></div>
+                </div>
+                <div class="modal-footer border-top d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-flat-outline flex-grow-1" id="btnPrintReceipt">
+                        <i class="bi bi-printer-fill me-1"></i> Print Bill
+                    </button>
+                    <button type="button" class="btn btn-sm btn-brown-primary flex-grow-1" data-bs-dismiss="modal">Done</button>
                 </div>
             </div>
         </div>
