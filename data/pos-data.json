@@ -1,0 +1,103 @@
+{
+  "users": [
+    { "username": "admin", "password": "123", "name": "Siyath Koralage", "role": "Admin" },
+    { "username": "manager", "password": "123", "name": "Kasun Perera", "role": "Manager" },
+    { "username": "cashier", "password": "123", "name": "Nethmi Silva", "role": "Cashier" }
+  ],
+  "products": [
+    {
+      "id": "P001",
+      "name": "GrillMaster Double Smash",
+      "category": "Burgers",
+      "price": 1450,
+      "rating": "4.9",
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80",
+      "description": "Double flame-grilled beef patties, aged cheddar, caramelized onions, and house brioche."
+    },
+    {
+      "id": "P002",
+      "name": "Crispy Peri Chicken Burger",
+      "category": "Burgers",
+      "price": 1250,
+      "rating": "4.8",
+      "image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=500&q=80",
+      "description": "Crunchy spiced chicken fillet, smoky mayo, pickled jalapenos, and crisp lettuce."
+    },
+    {
+      "id": "P003",
+      "name": "Smoky BBQ Bacon Burger",
+      "category": "Burgers",
+      "price": 1600,
+      "rating": "4.9",
+      "image": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=500&q=80",
+      "description": "Chargrilled patty glazed in hickory BBQ sauce with crispy beef strips and gouda."
+    },
+    {
+      "id": "P004",
+      "name": "Truffle & Herb Fries",
+      "category": "Fries",
+      "price": 650,
+      "rating": "4.7",
+      "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80",
+      "description": "Golden skin-on potato fries tossed in roasted garlic, sea salt, and parsley."
+    },
+    {
+      "id": "P005",
+      "name": "Loaded Cheese Fries",
+      "category": "Fries",
+      "price": 850,
+      "rating": "4.8",
+      "image": "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=500&q=80",
+      "description": "Crispy fries smothered in warm cheddar sauce and smoky chili flakes."
+    },
+    {
+      "id": "P006",
+      "name": "Roasted Mocha Shake",
+      "category": "Drinks",
+      "price": 750,
+      "rating": "4.9",
+      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80",
+      "description": "Thick cold-brew espresso and dark cocoa milkshake topped with whipped cream."
+    },
+    {
+      "id": "P007",
+      "name": "Iced Caramel Latte",
+      "category": "Drinks",
+      "price": 680,
+      "rating": "4.6",
+      "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80",
+      "description": "Chilled espresso poured over velvety milk and roasted brown-sugar caramel."
+    }
+  ],
+  "customers": [
+    { "id": "C001", "name": "Walk-in Customer", "phone": "000-0000000", "points": 0 },
+    { "id": "C002", "name": "Dinesh Jayawardena", "phone": "077-4528910", "points": 140 },
+    { "id": "C003", "name": "Kavindi Fernando", "phone": "071-8834120", "points": 95 }
+  ],
+  "orders": [
+    {
+      "id": "ORD-1001",
+      "date": "2026-11-28 12:30",
+      "customer": "Dinesh Jayawardena",
+      "cashier": "Nethmi Silva",
+      "items": [
+        { "name": "GrillMaster Double Smash", "qty": 2, "price": 1450 },
+        { "name": "Truffle & Herb Fries", "qty": 1, "price": 650 }
+      ],
+      "discount": 0,
+      "total": 3550
+    },
+    {
+      "id": "ORD-1002",
+      "date": "2026-11-28 13:15",
+      "customer": "Kavindi Fernando",
+      "cashier": "Kasun Perera",
+      "items": [
+        { "name": "Crispy Peri Chicken Burger", "qty": 1, "price": 1250 },
+        { "name": "Roasted Mocha Shake", "qty": 1, "price": 750 }
+      ],
+      "discount": 200,
+      "total": 1800
+    }
+  ]
+}
